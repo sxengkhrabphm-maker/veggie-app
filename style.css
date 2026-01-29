@@ -1,0 +1,94 @@
+:root {
+    --primary: #27ae60;
+    --primary-gradient: linear-gradient(135deg, #27ae60 0%, #11998e 100%);
+    --secondary: #2c3e50;
+    --danger: #e74c3c;
+    --bg-light: #f4f7f6;
+    --shadow: 0 10px 25px rgba(0,0,0,0.05);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Kanit', sans-serif; -webkit-tap-highlight-color: transparent; }
+body { background: var(--bg-light); color: var(--secondary); display: flex; justify-content: center; min-height: 100vh; }
+#app-container { width: 100%; max-width: 480px; position: relative; background: var(--bg-light); min-height: 100vh; }
+
+section { padding: 20px; animation: slideUp 0.3s ease; }
+@keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Login */
+#login-page { padding-top: 80px; text-align: center; }
+.login-card { background: white; padding: 40px 25px; border-radius: 30px; box-shadow: var(--shadow); }
+.brand-logo { font-size: 80px; margin-bottom: 10px; }
+.admin-access-badge { position: absolute; top: 20px; right: 20px; background: white; padding: 8px 15px; border-radius: 50px; font-size: 12px; color: #95a5a6; box-shadow: var(--shadow); cursor: pointer; }
+
+/* Buttons */
+.btn-primary { 
+    background: var(--primary-gradient); color: white; border: none; padding: 16px; border-radius: 18px; 
+    width: 100%; font-weight: 600; font-size: 16px; cursor: pointer; box-shadow: 0 10px 20px rgba(39, 174, 96, 0.2); 
+    transition: 0.3s;
+}
+.btn-primary:active { transform: scale(0.96); }
+
+/* ปุ่มเพิ่มสมาชิกใหม่ (Inline - อยู่ด้านบนรายการ) */
+.btn-add-inline {
+    background: var(--primary-gradient); color: white; border: none;
+    padding: 15px; border-radius: 18px; font-weight: 600; width: 100%;
+    box-shadow: 0 10px 20px rgba(39, 174, 96, 0.2);
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    margin-bottom: 20px; cursor: pointer; transition: 0.3s;
+}
+.btn-add-inline:active { transform: scale(0.98); opacity: 0.9; }
+
+/* Admin Tabs */
+.admin-nav-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 20px; }
+.tab-item { background: white; padding: 15px 5px; border-radius: 20px; text-align: center; box-shadow: var(--shadow); cursor: pointer; }
+.tab-item.red { color: var(--danger); }
+.tab-item p { font-size: 10px; margin-top: 5px; font-weight: 500; }
+
+/* Header & Nav */
+.sub-nav-header { display: flex; justify-content: space-between; align-items: center; padding: 15px 20px; background: white; margin-bottom: 10px; }
+.btn-back-square { background: #f8fafb; border: none; width: 45px; height: 45px; border-radius: 12px; color: var(--primary); cursor: pointer; font-size: 18px; }
+.title-tag { font-weight: 600; font-size: 18px; }
+
+/* Word Button */
+.btn-word-export { 
+    background: #2c3e50; color: white; border: none; padding: 10px 15px; border-radius: 12px; 
+    font-size: 13px; font-weight: 500; cursor: pointer; display: flex; align-items: center; gap: 6px;
+}
+
+/* Wallet Card */
+.premium-wallet-card { 
+    background: var(--primary-gradient); color: white; padding: 35px 25px; border-radius: 30px; 
+    box-shadow: 0 15px 35px rgba(39, 174, 96, 0.3); text-align: center; margin-bottom: 25px;
+}
+.wallet-info-row { display: flex; justify-content: space-between; border-top: 1px solid rgba(255,255,255,0.2); margin-top: 20px; padding-top: 15px; font-size: 14px; }
+
+/* Cards & Items */
+.data-card { background: white; padding: 20px; border-radius: 20px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; box-shadow: var(--shadow); border-left: 5px solid var(--primary); }
+.data-card.withdraw { border-left-color: var(--danger); }
+
+/* Table */
+.table-card { background: white; border-radius: 20px; overflow: hidden; box-shadow: var(--shadow); }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th { background: #f8f9fa; padding: 12px; color: #95a5a6; font-weight: 500; text-align: left; }
+td { padding: 12px; border-bottom: 1px solid #f1f4f6; }
+
+/* Overlay & Modal */
+.glass-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.4); backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; z-index: 1000; }
+.premium-modal { background: white; padding: 35px 25px; border-radius: 30px; width: 90%; max-width: 400px; box-shadow: 0 25px 50px rgba(0,0,0,0.2); }
+.input-weight { font-size: 36px !important; text-align: center; height: 90px; color: var(--primary); font-weight: 700; border: 2px solid #edf2f7 !important; margin-bottom: 20px; }
+.btn-text { background: none; border: none; width: 100%; margin-top: 15px; color: #95a5a6; cursor: pointer; }
+
+input, select { width: 100%; padding: 15px; border-radius: 15px; border: 1.5px solid #edf2f7; margin-bottom: 12px; outline: none; font-size: 15px; }
+.search-bar { background: white; border: none; box-shadow: var(--shadow); }
+
+/* User Dashboard Menu */
+.user-menu-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+.menu-card { background: white; padding: 20px 10px; border-radius: 20px; text-align: center; box-shadow: var(--shadow); cursor: pointer; }
+.menu-card i { font-size: 24px; color: var(--primary); margin-bottom: 8px; display: block; }
+.menu-card p { font-size: 12px; font-weight: 500; }
+
+/* Contact Box */
+.contact-container { padding: 20px; }
+.contact-card { background: white; padding: 40px 20px; border-radius: 30px; text-align: center; box-shadow: var(--shadow); }
+.icon-circle { width: 70px; height: 70px; background: #f0fdf4; color: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 30px; margin: 0 auto 20px; }
+.phone-link { display: block; font-size: 28px; color: var(--secondary); text-decoration: none; font-weight: 700; margin-bottom: 25px; }

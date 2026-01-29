@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Veggie Scrap - Premium System</title>
+    <link rel="apple-touch-icon" href="logo.png">
+    <link rel="icon" type="image/png" href="logo.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#27ae60">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="style.css">
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-database-compat.js"></script>
+</head>
+<body>
+
+    <div id="app-container">
+        <section id="login-page">
+            <div class="admin-access-badge" onclick="adminLoginPrompt()"><i class="fa-solid fa-shield-halved"></i> สำหรับเจ้าหน้าที่</div>
+            <div class="login-card">
+                <div class="brand-logo">🥗</div>
+                <h1>Veggie Scrap</h1>
+                <p>รับซื้อเศษผัก</p>
+                <input type="text" id="login-id" placeholder="ชื่อ-นามสกุล">
+                <input type="password" id="login-password" placeholder="รหัสผ่าน (ID สมาชิก)">
+                <button onclick="checkLogin()" class="btn-primary">เข้าสู่ระบบ</button>
+            </div>
+        </section>
+
+        <section id="admin-page" style="display:none;">
+            <div class="admin-header">
+                <h2>จัดการสมาชิก</h2>
+            </div>
+
+            <div class="admin-nav-tabs">
+                <div onclick="showAdminSummary()" class="tab-item">📊<p>รายงาน</p></div>
+                <div onclick="showWithdrawPage()" class="tab-item red">💸<p>จ่ายเงิน</p></div>
+                <div onclick="document.getElementById('memberSearch').focus()" class="tab-item">🔍<p>ค้นหา</p></div>
+                <div onclick="location.reload()" class="tab-item gray">🔒<p>ออก</p></div>
+            </div>
+
+            <button onclick="showRegisterModal()" class="btn-add-inline">
+                <i class="fa-solid fa-user-plus"></i> เพิ่มสมาชิกใหม่
+            </button>
+
+            <input type="text" id="memberSearch" placeholder="🔍 ค้นหาชื่อสมาชิก..." onkeyup="filterMembers()" class="search-bar">
+            
+            <div id="member-grid"></div>
+        </section>
+
+        <section id="admin-summary-page" style="display:none; padding:0;">
+            <div class="sub-nav-header">
+                <button onclick="showPage('admin-page')" class="btn-back-square"><i class="fa-solid fa-arrow-left"></i></button>
+                <div class="title-tag">รายงานการขาย</div>
+                <button onclick="exportToWord()" class="btn-word-export">
+                    <i class="fa-solid fa-file-word"></i> บันทึก Word
+                </button>
+            </div>
+            <div style="padding: 15px;">
+                <div class="table-card">
+                    <table id="table-data-source">
+                        <thead>
+                            <tr><th>เวลา</th><th>ชื่อ</th><th>ประเภท</th><th>กก.</th></tr>
+                        </thead>
+                        <tbody id="overall-summary-table"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section id="admin-withdraw-page" style="display:none; padding:0;">
+            <div class="sub-nav-header">
+                <button onclick="showPage('admin-page')" class="btn-back-square"><i class="fa-solid fa-arrow-left"></i></button>
+                <div class="title-tag">รายการรอจ่ายเงิน</div>
+                <div style="width:50px;"></div>
+            </div>
+            <div id="withdraw-member-list" style="padding: 15px;"></div>
+        </section>
+
+        <section id="report-page" style="display:none;">
+            <div class="user-welcome">
+                <p>สวัสดีคุณ 👋</p>
+                <h2 id="user-display-name">-</h2>
+            </div>
+            <div class="premium-wallet-card">
+                <p>ยอดเงินปัจจุบันในบัญชี</p>
+                <h1>฿ <span id="user-display-balance">0</span></h1>
+                <div class="wallet-info-row">
+                    <span>น้ำหนักสะสมทั้งหมด</span>
+                    <span><strong id="user-display-weight">0.00</strong> กก.</span>
+                </div>
+            </div>
+            <div class="user-menu-grid">
+                <div onclick="showPage('history-page')" class="menu-card"><i class="fa-solid fa-clock-rotate-left"></i><p>ประวัติขาย</p></div>
+                <div onclick="showPage('contact-page')" class="menu-card"><i class="fa-solid fa-phone"></i><p>ติดต่อ</p></div>
+                <div onclick="location.reload()" class="menu-card"><i class="fa-solid fa-right-from-bracket"></i><p>ออก</p></div>
+            </div>
+        </section>
+
+        <section id="history-page" style="display:none; padding:0;">
+            <div class="sub-nav-header">
+                <button onclick="showPage('report-page')" class="btn-back-square"><i class="fa-solid fa-arrow-left"></i></button>
+                <div class="title-tag">ประวัติย้อนหลัง</div>
+                <div style="width:50px;"></div>
+            </div>
+            <div id="history-list-user" style="padding: 15px;"></div>
+        </section>
+
+        <section id="contact-page" style="display:none; padding:0;">
+            <div class="sub-nav-header">
+                <button onclick="showPage('report-page')" class="btn-back-square"><i class="fa-solid fa-arrow-left"></i></button>
+                <div class="title-tag">ติดต่อเจ้าหน้าที่</div>
+                <div style="width:50px;"></div>
+            </div>
+            <div class="contact-container">
+                <div class="contact-card">
+                    <div class="icon-circle"><i class="fa-solid fa-headset"></i></div>
+                    <p>พบปัญหาการใช้งานหรือยอดไม่ตรง?</p>
+                    <a href="tel:0823465600" class="phone-link">082-346-5600</a>
+                    <button onclick="window.location.href='tel:0823465600'" class="btn-primary">โทรออกทันที</button>
+                </div>
+            </div>
+        </section>
+
+        <div id="entry-form" class="glass-overlay" style="display:none;">
+            <div class="premium-modal">
+                <h3>บันทึกยอด: <span id="selected-name" style="color:var(--primary)"></span></h3>
+                <label>ประเภทเศษผัก:</label>
+                <select id="veggie-category">
+                    <option value="ประเภท ก">ประเภท ก (ใบและก้าน) - 3฿</option>
+                    <option value="ประเภท ข">ประเภท ข (แกนและเปลือก) - 2฿</option>
+                    <option value="ประเภท ค">ประเภท ค (ส่วนที่ช้ำและเสื่อมสภาพ) - 2฿</option>
+                </select>
+                <input type="number" id="weight-input" placeholder="0.00" class="input-weight">
+                <button onclick="saveData()" class="btn-primary">💾 ยืนยันบันทึกยอด</button>
+                <button onclick="cancelEntry()" class="btn-text">ยกเลิก</button>
+            </div>
+        </div>
+
+        <div id="quick-register" class="glass-overlay" style="display:none;">
+            <div class="premium-modal">
+                <h3><i class="fa-solid fa-user-plus"></i> เพิ่มสมาชิกใหม่</h3>
+                <input type="text" id="reg-id" placeholder="รหัสประจำตัว (ID)">
+                <input type="text" id="reg-name" placeholder="ชื่อ-นามสกุล">
+                <button onclick="handleRegister()" class="btn-primary">ลงทะเบียนสมาชิก</button>
+                <button onclick="hideRegisterModal()" class="btn-text">ปิดหน้าต่าง</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
